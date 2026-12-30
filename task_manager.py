@@ -19,11 +19,21 @@ def list_tasks():
         status = "✓" if task["done"] else " "
         print(f"{i}. [{status}] {task['title']}")
 
+def complete_task(index):
+    """Mark a task as done by 1-based index."""
+    if 1 <= index <= len(tasks):
+        tasks[index - 1]["done"] = True
+        print(f"Completed: {tasks[index - 1]['title']}")
+    else:
+        print(f"Task {index} not found.")        
+
 
 def main():
     print("Task Manager")
     add_task("Learn Git")
     add_task("Practice rebase")
+    list_tasks()
+    complete_task(1)
     list_tasks()
 
 
