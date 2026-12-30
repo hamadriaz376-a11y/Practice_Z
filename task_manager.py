@@ -26,7 +26,13 @@ def complete_task(index):
         print(f"Completed: {tasks[index - 1]['title']}")
     else:
         print(f"Task {index} not found.")        
-
+def delete_task(index):
+    """Delete a task by 1-based index."""
+    if 1 <= index <= len(tasks):
+        removed = tasks.pop(index - 1)
+        print(f"Deleted: {removed['title']}")
+    else:
+        print(f"Task {index} not found.")
 
 def main():
     print("Task Manager")
@@ -34,6 +40,8 @@ def main():
     add_task("Practice rebase")
     list_tasks()
     complete_task(1)
+    delete_task(2)
+    list_tasks()
     list_tasks()
 
 
