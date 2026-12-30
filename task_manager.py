@@ -1,8 +1,29 @@
 #!/usr/bin/env python3
 """Simple CLI Task Manager."""
+import os 
+import json
 
 tasks = []
+DATA_FILE = "tasks.json"
 
+print("Task Manager")
+
+def save_tasks():
+    """Save tasks to JSON file."""
+    with open(DATA_FILE, "w") as f:
+        json.dump(tasks, f, indent=2)
+    print(f"Saved {len(tasks)} tasks to {DATA_FILE}")
+
+
+def load_tasks():
+    """Load tasks from JSON file if it exists."""
+    global tasks
+    if os.path.exists(DATA_FILE):
+        with open(DATA_FILE) as f:
+            tasks = json.load(f)
+        print(f"Loaded {len(tasks)} tasks from {DATA_FILE}")
+    else:
+        print("No saved tasks found.")
 
 def add_task(title):
     """Add a new task."""
@@ -34,6 +55,25 @@ def delete_task(index):
     else:
         print(f"Task {index} not found.")
 
+
+
+def save_tasks():
+    """Save tasks to JSON file."""
+    with open(DATA_FILE, "w") as f:
+        json.dump(tasks, f, indent=2)
+    print(f"Saved {len(tasks)} tasks to {DATA_FILE}")
+
+
+def load_tasks():
+    """Load tasks from JSON file if it exists."""
+    global tasks
+    if os.path.exists(DATA_FILE):
+        with open(DATA_FILE) as f:
+            tasks = json.load(f)
+        print(f"Loaded {len(tasks)} tasks from {DATA_FILE}")
+    else:
+        print("No saved tasks found.")
+
 def main():
     print("Task Manager")
     add_task("Learn Git")
@@ -43,6 +83,8 @@ def main():
     delete_task(2)
     list_tasks()
     list_tasks()
+    save_tasks()
+    load_tasks()
 
 
 if __name__ == "__main__":
