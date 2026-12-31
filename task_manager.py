@@ -90,7 +90,8 @@ def main():
     delete_task(2)
     list_tasks()
     list_tasks()
-     stats()
+    print("this change in remote by khas one")
+    stats()
     save_tasks()
     load_tasks()
 
