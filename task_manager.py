@@ -74,6 +74,13 @@ def load_tasks():
     else:
         print("No saved tasks found.")
 
+def stats():
+    """Show task statistics."""
+    total = len(tasks)
+    done = sum(1 for t in tasks if t["done"])
+    print(f"Total: {total}, Done: {done}, Pending: {total - done}")
+
+
 def main():
     print("Task Manager")
     add_task("Learn Git")
@@ -83,6 +90,7 @@ def main():
     delete_task(2)
     list_tasks()
     list_tasks()
+     stats()
     save_tasks()
     load_tasks()
 
